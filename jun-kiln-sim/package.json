@@ -1,0 +1,23 @@
+{
+  "name": "jun-kiln-sim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "钧瓷窑变釉色推演系统 (TypeScript + WebGPU + WGSL + IndexedDB)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "esbuild test/core.test.ts --bundle --platform=node --format=esm --outfile=test/run.mjs && node test/run.mjs",
+    "test:e2e": "node test/smoke.mjs",
+    "test:gpu": "node test/gpu-cpu.mjs",
+    "test:report": "node test/report.mjs"
+  },
+  "devDependencies": {
+    "@webgpu/types": "0.1.51",
+    "esbuild": "^0.24.0",
+    "playwright": "^1.51.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

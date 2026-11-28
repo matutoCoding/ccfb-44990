@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const exe = 'C:/Users/Administrator/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
+const browser = await chromium.launch({ headless: true, executablePath: exe, args: ['--enable-unsafe-webgpu'] });
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+const errs = [];
+page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+page.on('pageerror', (e) => errs.push('PE:' + e.message));
+await page.goto('http://127.0.0.1:5173/#preview', { waitUntil: 'networkidle' });
+await page.waitForTimeout(4000);
+const chips = await page.locator('.chip').allTextContents();
+console.log('chips:', JSON.stringify(chips));
+console.log('errs:', errs.slice(0, 5));
+await browser.close();
